@@ -28,7 +28,11 @@ jobs:
       - name: Install dependencies
         run: |
           cd github-stats
-          pip install -r requirements.txt
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          else
+            pip install aiohttp requests
+          fi
 
       - name: Generate stats SVGs
         env:
