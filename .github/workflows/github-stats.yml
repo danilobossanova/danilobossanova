@@ -36,7 +36,7 @@ jobs:
           ACCESS_TOKEN: ${{ secrets.TOKEN_GITHUB }}
           GITHUB_ACTOR: danilobossanova
           EXCLUDE_FORKED_REPOS: false
-          EXCLUDED: danilobossanova/conferencia
+          EXCLUDED: danilobossanova/conferencia,danilobossanova/GrupoCopar
         run: |
           cd github-stats
           zig build run
