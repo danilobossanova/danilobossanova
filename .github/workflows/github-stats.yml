@@ -20,10 +20,15 @@ jobs:
       - name: Clone jstrieb/github-stats
         run: git clone https://github.com/jstrieb/github-stats.git
 
+      - name: Check required Zig version
+        run: |
+          cd github-stats
+          cat build.zig.zon
+
       - name: Set up Zig
         uses: goto-bus-stop/setup-zig@v2
         with:
-          version: 0.13.0
+          version: 0.15.1
 
       - name: Build and run github-stats
         env:
