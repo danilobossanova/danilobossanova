@@ -38,13 +38,19 @@ jobs:
         env:
           ACCESS_TOKEN: ${{ secrets.TOKEN_GITHUB }}
           GITHUB_ACTOR: danilobossanova
-          # Exclua linguagens que inflam o gráfico, se quiser (ex: CSS,VBA)
           EXCLUDED_LANGS: css,vba
-          # Inclui repositórios privados e de organizações
           EXCLUDE_FORKED_REPOS: true
         run: |
           cd github-stats
-          python generate_images.py
+          echo "Arquivos no repositório clonado:"
+          ls -la
+          SCRIPT=$(find . -maxdepth 3 -name "generate_images.py" | head -n 1)
+          if [ -z "$SCRIPT" ]; then
+            echo "generate_images.py não encontrado. Listando todos os arquivos .py:"
+            find . -maxdepth 3 -name "*.py"
+            exit 1
+          fi
+          python "$SCRIPT"
           mkdir -p ../assets
           cp generated/overview.svg ../assets/overview.svg
           cp generated/languages.svg ../assets/languages.svg
