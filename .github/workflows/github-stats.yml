@@ -1,0 +1,57 @@
+name: Update GitHub Stats
+
+on:
+  schedule:
+    # Roda todo dia à meia-noite (UTC)
+    - cron: "0 0 * * *"
+  workflow_dispatch: # Permite rodar manualmente pela aba Actions
+
+permissions:
+  contents: write # Necessário para fazer commit dos SVGs gerados
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate Stats Card
+        uses: cicirello/github-readme-stats-action@v1
+        with:
+          token: ${{ secrets.TOKEN_GITHUB }}
+          username: danilobossanova
+          card: stats
+          output: assets/stats.svg
+          theme: vue-dark
+          hide_border: true
+          include_all_commits: true
+          count_private: true
+          show_icons: true
+
+      - name: Generate Top Languages Card
+        uses: cicirello/github-readme-stats-action@v1
+        with:
+          token: ${{ secrets.TOKEN_GITHUB }}
+          username: danilobossanova
+          card: top-langs
+          output: assets/top-langs.svg
+          theme: vue-dark
+          hide_border: true
+          count_private: true
+          layout: compact
+          langs_count: 6
+          hide: css,vba
+
+      - name: Commit and push updated SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/
+          if git diff --staged --quiet; then
+            echo "Sem alterações nos SVGs."
+          else
+            git commit -m "chore: update GitHub stats SVGs"
+            git push
+          fi
