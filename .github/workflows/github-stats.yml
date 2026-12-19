@@ -23,14 +23,13 @@ jobs:
       - name: Set up Zig
         uses: goto-bus-stop/setup-zig@v2
         with:
-          version: master
+          version: 0.14.0
 
       - name: Build and run github-stats
         env:
           ACCESS_TOKEN: ${{ secrets.TOKEN_GITHUB }}
           GITHUB_ACTOR: danilobossanova
-          EXCLUDED_LANGS: css,vba
-          EXCLUDE_FORKED_REPOS: true
+          EXCLUDE_FORKED_REPOS: false
         run: |
           cd github-stats
           zig build run
