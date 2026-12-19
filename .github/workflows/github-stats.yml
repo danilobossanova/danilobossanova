@@ -1,13 +1,13 @@
-name: Update GitHub Stats
+name: Generate GitHub Stats
 
 on:
   schedule:
-    # Roda todo dia à meia-noite (UTC)
+    # Roda todos os dias às 00:00 UTC
     - cron: "0 0 * * *"
   workflow_dispatch: # Permite rodar manualmente pela aba Actions
 
 permissions:
-  contents: write # Necessário para fazer commit dos SVGs gerados
+  contents: write
 
 jobs:
   build:
@@ -17,32 +17,36 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate Stats Card
-        uses: cicirello/github-readme-stats-action@v1
-        with:
-          token: ${{ secrets.TOKEN_GITHUB }}
-          username: danilobossanova
-          card: stats
-          output: assets/stats.svg
-          theme: vue-dark
-          hide_border: true
-          include_all_commits: true
-          count_private: true
-          show_icons: true
+      - name: Clone jstrieb/github-stats
+        run: git clone https://github.com/jstrieb/github-stats.git
 
-      - name: Generate Top Languages Card
-        uses: cicirello/github-readme-stats-action@v1
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          token: ${{ secrets.TOKEN_GITHUB }}
-          username: danilobossanova
-          card: top-langs
-          output: assets/top-langs.svg
-          theme: vue-dark
-          hide_border: true
-          count_private: true
-          layout: compact
-          langs_count: 6
-          hide: css,vba
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          cd github-stats
+          pip install -r requirements.txt
+
+      - name: Generate stats SVGs
+        env:
+          ACCESS_TOKEN: ${{ secrets.TOKEN_GITHUB }}
+          GITHUB_ACTOR: danilobossanova
+          # Exclua linguagens que inflam o gráfico, se quiser (ex: CSS,VBA)
+          EXCLUDED_LANGS: css,vba
+          # Inclui repositórios privados e de organizações
+          EXCLUDE_FORKED_REPOS: true
+        run: |
+          cd github-stats
+          python generate_images.py
+          mkdir -p ../assets
+          cp generated/overview.svg ../assets/overview.svg
+          cp generated/languages.svg ../assets/languages.svg
+
+      - name: Clean up cloned repo
+        run: rm -rf github-stats
 
       - name: Commit and push updated SVGs
         run: |
