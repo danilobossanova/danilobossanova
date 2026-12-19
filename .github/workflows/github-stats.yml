@@ -36,12 +36,12 @@ jobs:
           ACCESS_TOKEN: ${{ secrets.TOKEN_GITHUB }}
           GITHUB_ACTOR: danilobossanova
           EXCLUDE_FORKED_REPOS: false
-          EXCLUDED: danilobossanova/conferencia,danilobossanova/GrupoCopar
         run: |
           cd github-stats
+          sed -i '650s/return error.RequestFailed;/continue;/' src/statistics.zig
           zig build run
           mkdir -p ../assets
-          find . -maxdepth 3 -name "*.svg" -exec cp {} ../assets/ \;
+          cp generated/*.svg ../assets/
           ls -la ../assets
 
       - name: Clean up cloned repo
