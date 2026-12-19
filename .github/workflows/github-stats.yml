@@ -1,4 +1,4 @@
-name: Generate GitHub Stats
+name: Generate GitHub Stats (Zig)
 
 on:
   schedule:
@@ -20,21 +20,12 @@ jobs:
       - name: Clone jstrieb/github-stats
         run: git clone https://github.com/jstrieb/github-stats.git
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up Zig
+        uses: goto-bus-stop/setup-zig@v2
         with:
-          python-version: "3.11"
+          version: master
 
-      - name: Install dependencies
-        run: |
-          cd github-stats
-          if [ -f requirements.txt ]; then
-            pip install -r requirements.txt
-          else
-            pip install aiohttp requests
-          fi
-
-      - name: Generate stats SVGs
+      - name: Build and run github-stats
         env:
           ACCESS_TOKEN: ${{ secrets.TOKEN_GITHUB }}
           GITHUB_ACTOR: danilobossanova
@@ -42,18 +33,10 @@ jobs:
           EXCLUDE_FORKED_REPOS: true
         run: |
           cd github-stats
-          echo "Arquivos no repositório clonado:"
-          ls -la
-          SCRIPT=$(find . -maxdepth 3 -name "generate_images.py" | head -n 1)
-          if [ -z "$SCRIPT" ]; then
-            echo "generate_images.py não encontrado. Listando todos os arquivos .py:"
-            find . -maxdepth 3 -name "*.py"
-            exit 1
-          fi
-          python "$SCRIPT"
+          zig build run
           mkdir -p ../assets
-          cp generated/overview.svg ../assets/overview.svg
-          cp generated/languages.svg ../assets/languages.svg
+          find . -maxdepth 3 -name "*.svg" -exec cp {} ../assets/ \;
+          ls -la ../assets
 
       - name: Clean up cloned repo
         run: rm -rf github-stats
