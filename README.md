@@ -109,9 +109,13 @@ I specialize in building high-performance **enterprise solutions**, combining so
 
 ## 📊 GitHub Stats
 
-![](https://github-readme-stats.vercel.app/api?username=danilobossanova&theme=vue-dark&hide_border=true&include_all_commits=true&show_icons=true)<br/>
-![](https://github-readme-streak-stats.herokuapp.com/?user=danilobossanova&theme=vue-dark&hide_border=true)<br/>
-![](https://github-readme-stats.vercel.app/api/top-langs/?username=danilobossanova&theme=vue-dark&hide_border=true&layout=compact&langs_count=6&hide=css,vba)
+<p align="left">
+  <img src="assets/overview.svg" height="170" />
+  <img src="assets/languages.svg" height="170" />
+</p>
+<p align="left">
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=danilobossanova&theme=vue-dark&hide_border=true" />
+</p>
 
 ---
 
